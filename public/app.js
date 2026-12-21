@@ -116,36 +116,18 @@ function aplicarCadenaWalkie(ctx, fuente, salida) {
     filtro.type = 'bandpass';
     filtro.frequency.value = 1450;
     filtro.Q.value = 2.2;
-
     const distorsion = ctx.createWaveShaper();
     distorsion.curve = crearCurvaSaturacion(28);
-
     const compresor = ctx.createDynamicsCompressor();
     compresor.threshold.value = -25;
     compresor.ratio.value = 12;
-
     const ganancia = ctx.createGain();
     ganancia.gain.value = 2.5;
-
     fuente.connect(filtro);
     filtro.connect(distorsion);
     distorsion.connect(compresor);
     compresor.connect(ganancia);
     ganancia.connect(salida);
-}
-    const ruido = ctx.createBufferSource();
-    ruido.buffer = bufferRuido;
-    ruido.loop = true;
-    ruido.start();
-    fuente.connect(highpass);
-    ruido.connect(highpass);
-    highpass.connect(lowpass);
-    lowpass.connect(picoMedio);
-    picoMedio.connect(distorsion);
-    distorsion.connect(compresor);
-    compresor.connect(ganancia);
-    ganancia.connect(salida);
-    return ruido;
 }
 window.elegirCuerpo = function(cuerpo) {
     cuerpoSeleccionado = cuerpo;
