@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Terminal RESCAT - Selector de Cuerpo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- SELECTOR INICIAL DE CUERPO -->
+    <div id="selector-cuerpo" class="panel-selector">
+        <div class="selector-header">RED RESCAT · SELECCIONA CUERPO</div>
+        <div class="grid-cuerpos">
+            <button class="btn-cuerpo cme" onclick="elegirCuerpo('cme')">
+                <strong>CME</strong>
+                <span>Mossos d'Esquadra</span>
+            </button>
+            <button class="btn-cuerpo gub" onclick="elegirCuerpo('gub')">
+                <strong>GUB</strong>
+                <span>Guàrdia Urbana</span>
+            </button>
+            <button class="btn-cuerpo bmb" onclick="elegirCuerpo('bmb')">
+                <strong>BMB</strong>
+                <span>Bombers Generalitat</span>
+            </button>
+            <button class="btn-cuerpo sem" onclick="elegirCuerpo('sem')">
+                <strong>SEM</strong>
+                <span>Emergències Mèdiques</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- TERMINAL SEPURA SC20 -->
+    <div id="radio-principal" class="sc20-wrapper oculto">
+        <img src="sepura.png" alt="Sepura SC20" class="sc20-foto">
+        <div class="led-sc20" id="led"></div>
+
+        <button id="btn-malla" class="hitbox-malla" title="Mantener: Hablar a TODA LA MALLA"></button>
+        <button id="btn-ptt" class="hitbox-ptt" title="Mantener: Hablar en tu canal"></button>
+
+        <div class="sc20-screen">
+            <div class="sc20-topbar">
+                <span>🔒</span>
+                <span id="barra-red">RESCAT · 🔋 📶</span>
+            </div>
+
+            <div id="vista-principal" class="vista-normal">
+                <div class="sc20-model">
+                    <span>SC20</span>
+                    <span id="btn-cambiar-cuerpo" class="btn-volver-tag">◀ CUERPO</span>
+                </div>
+                <div class="sc20-clock-box">
+                    <div class="sc20-time" id="hora-lcd">21:55</div>
+                    <div class="sc20-date" id="fecha-lcd">Sa, 19 Dic</div>
+                </div>
+                <div class="sc20-folder" id="carpeta-canal">GENERAL (#99)</div>
+                <div class="sc20-red-banner" id="banner-canal">
+                    <span id="nombre-canal">ESPERANDO ASIG.</span>
+                </div>
+                <div class="sc20-status-line" id="estado">EN ESPERA</div>
+            </div>
+
+            <div id="vista-grupos" class="vista-lista oculto">
+                <div class="lista-titulo" id="titulo-lista">GRUPOS RESCAT</div>
+                <div id="contenedor-lista" class="lista-scroll"></div>
+            </div>
+
+            <div class="sc20-bottombar" id="barra-inferior">
+                <span id="txt-ant" class="barra-link">Ant.</span>
+                <span id="txt-groups" class="barra-link">Groups</span>
+                <span id="txt-sig" class="barra-link">Sig.</span>
+            </div>
+        </div>
+
+        <button id="btn-canal-ant" class="hitbox-soft-izq" title="Canal anterior"></button>
+        <button id="btn-groups" class="hitbox-soft-centro" title="Abrir lista de grupos"></button>
+        <button id="btn-canal" class="hitbox-soft-der" title="Canal siguiente"></button>
+
+        <button id="btn-flecha-arriba" class="hitbox-up" title="Subir en la lista"></button>
+        <button id="btn-flecha-abajo" class="hitbox-down" title="Bajar en la lista"></button>
+
+        <button id="key-ok" class="hitbox-verde" title="Entrar al indicativo"></button>
+        <button id="key-clear" class="hitbox-roja" title="Borrar / Cerrar menú"></button>
+
+        <button class="hitbox-num k1 num-key" data-num="1"></button>
+        <button class="hitbox-num k2 num-key" data-num="2"></button>
+        <button class="hitbox-num k3 num-key" data-num="3"></button>
+        <button class="hitbox-num k4 num-key" data-num="4"></button>
+        <button class="hitbox-num k5 num-key" data-num="5"></button>
+        <button class="hitbox-num k6 num-key" data-num="6"></button>
+        <button class="hitbox-num k7 num-key" data-num="7"></button>
+        <button class="hitbox-num k8 num-key" data-num="8"></button>
+        <button class="hitbox-num k9 num-key" data-num="9"></button>
+        <button class="hitbox-num k0 num-key" data-num="0"></button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
