@@ -112,31 +112,27 @@ function crearCurvaSaturacion(cantidad) {
     return curve;
 }
 function aplicarCadenaWalkie(ctx, fuente, salida) {
-    const highpass = ctx.createBiquadFilter();
-    highpass.type = 'highpass';
-    highpass.frequency.value = 600;
-    const lowpass = ctx.createBiquadFilter();
-    lowpass.type = 'lowpass';
-    lowpass.frequency.value = 2300;
-    const picoMedio = ctx.createBiquadFilter();
-    picoMedio.type = 'peaking';
-    picoMedio.frequency.value = 1600;
-    picoMedio.Q.value = 2.5;
-    picoMedio.gain.value = 10;
+    const filtro = ctx.createBiquadFilter();
+    filtro.type = 'bandpass';
+    filtro.frequency.value = 1450;
+    filtro.Q.value = 2.2;
+
     const distorsion = ctx.createWaveShaper();
-    distorsion.curve = crearCurvaSaturacion(35);
+    distorsion.curve = crearCurvaSaturacion(28);
+
     const compresor = ctx.createDynamicsCompressor();
-    compresor.threshold.value = -32;
-    compresor.knee.value = 8;
-    compresor.ratio.value = 18;
+    compresor.threshold.value = -25;
+    compresor.ratio.value = 12;
+
     const ganancia = ctx.createGain();
-    ganancia.gain.value = 1.5;
-    // Ruido de estatica de fondo
-    const bufferRuido = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
-    const datosRuido = bufferRuido.getChannelData(0);
-    for (let i = 0; i < datosRuido.length; i++) {
-        datosRuido[i] = (Math.random() * 2 - 1) * 0.012;
-    }
+    ganancia.gain.value = 2.5;
+
+    fuente.connect(filtro);
+    filtro.connect(distorsion);
+    distorsion.connect(compresor);
+    compresor.connect(ganancia);
+    ganancia.connect(salida);
+}
     const ruido = ctx.createBufferSource();
     ruido.buffer = bufferRuido;
     ruido.loop = true;
